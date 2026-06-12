@@ -1,0 +1,31 @@
+flowchart TB
+  subgraph clients [客户端]
+    CLI[astra CLI]
+    WEB[web 工作台]
+    EDGE[astra-edge]
+    SDK[@astra/sdk]
+  end
+
+  subgraph cloud [Cloud Runtime — astra-server]
+    HTTP[Axum HTTP/WS/SSE]
+    TURN[Turn 执行 astra-turn-core]
+    PROMPT[Prompt 组装 astra-prompts]
+    PIPE[Learning 管道 astra-pipeline]
+    SVC[业务服务 astra-services]
+  end
+
+  subgraph data [持久化]
+    MO[(MatrixOne)]
+    MEM[(Memoria :8100)]
+  end
+
+  CLI --> HTTP
+  WEB --> SDK --> HTTP
+  EDGE <-->|WebSocket /chat/turn| HTTP
+  HTTP --> TURN
+  TURN --> PROMPT
+  TURN --> SVC
+  SVC --> MO
+  TURN -->|memory proxy| MEM
+  EDGE -->|本地工具| TOOLS[astra-tools]
+  CLI -->|本地工具| TOOLS

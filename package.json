@@ -1,0 +1,74 @@
+{
+  "name": "bright-markdown-preview",
+  "displayName": "明亮 Markdown 预览",
+  "description": "明亮高对比度原生 Markdown 预览 + Mermaid 图表支持",
+  "version": "0.5.3",
+  "publisher": "loveRhythm1990",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/loveRhythm1990/bright-markdown-preview.git"
+  },
+  "bugs": {
+    "url": "https://github.com/loveRhythm1990/bright-markdown-preview/issues"
+  },
+  "homepage": "https://github.com/loveRhythm1990/bright-markdown-preview#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "markdown.markdownItPlugins": true,
+    "markdown.previewScripts": [
+      "./media/mermaid.min.js",
+      "./media/mermaid-preview.js"
+    ],
+    "markdown.previewStyles": [
+      "./media/markdown-preview.css"
+    ],
+    "configuration": {
+      "title": "明亮 Markdown 预览",
+      "properties": {
+        "brightMarkdownPreview.fontSize": {
+          "type": "number",
+          "default": 15,
+          "minimum": 12,
+          "maximum": 24,
+          "description": "原生预览正文字号（px）"
+        },
+        "brightMarkdownPreview.lineHeight": {
+          "type": "number",
+          "default": 1.7,
+          "minimum": 1.2,
+          "maximum": 2.5,
+          "description": "原生预览行高倍数"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node scripts/copy-vendor.js && esbuild src/extension.ts --bundle --outfile=out/extension.js --format=cjs --platform=node --external:vscode",
+    "compile": "npm run build",
+    "watch": "npm run build && esbuild src/extension.ts --bundle --outfile=out/extension.js --format=cjs --platform=node --external:vscode --watch",
+    "package": "npx @vscode/vsce package",
+    "release": "npm run package && cp bright-markdown-preview-*.vsix \"$HOME/Documents/\"",
+    "verify": "node scripts/verify-mermaid.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "mermaid": "^11.4.0"
+  }
+}
